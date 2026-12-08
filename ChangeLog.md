@@ -2,7 +2,7 @@
 
 ## 0.2.0 - 2026-12-08 15:05 (Europe/Berlin)
 
-- Lokales Git-Repository angelegt, erster Commit; GitHub-Repository File-Lib-Comander (privat) noch anzulegen
+- GitHub-Repository File-Lib-Comander angelegt (vom Nutzer, derzeit öffentlich), erster Commit gepusht
 - Lösung FileLibComander.sln mit den Projekten App (WPF, MVVM), Core, Data (EF Core, PostgreSQL) und Core.Tests (xUnit v3)
 - Konfiguration: global.json (.NET 10), .editorconfig, .gitignore, .gitattributes, .vscode (Erweiterungen, Build, Test, Start)
 - Ordner Planung/ mit Diagramme/, Entwuerfe/ und Notizen/ angelegt, Planung.md dorthin verschoben

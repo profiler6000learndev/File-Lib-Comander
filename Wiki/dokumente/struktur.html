@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>File Lib Comander Wiki - Struktur</title><link rel="stylesheet" href="../css/style.css"></head>
+<body><header><h1><a href="../index.html" style="color:#fff;text-decoration:none">File Lib Comander Wiki</a></h1></header><div class="wrap"><nav>
+<div class="gruppe">Wiki</div>
+<a href="../seiten/ueberblick.html">Überblick</a>
+<a href="../seiten/ui.html">UI</a>
+<a href="../seiten/features.html">Features</a>
+<a href="../seiten/technik.html">Technik</a>
+<a href="../seiten/offene-fragen.html">Offene Fragen</a>
+<div class="gruppe">Dokumente</div>
+<a href="../dokumente/readme.html">README</a>
+<a href="../dokumente/planung.html">Planung</a>
+<a href="../dokumente/struktur.html" class="active">Struktur</a>
+<a href="../dokumente/dokumentation.html">Dokumentation</a>
+<a href="../dokumente/changelog.html">ChangeLog</a>
+</nav><main>
+<h2>Struktur</h2>
+<p>Quelle: <code>Struktur.md</code></p>
+<pre class="dok"># Projektstruktur File Lib Comander
+
+Stand: 0.2.0, 2026-12-08 15:05 (Europe/Berlin)
+
+```
+File-Lib-Comander/
+  FileLibComander.sln                 Lösung für Visual Studio und VS Code
+  global.json                         .NET-SDK-Version (10.0)
+  .editorconfig                       Codestil
+  .gitignore
+  .gitattributes                      Zeilenenden
+  README.md                           Beschreibung, Voraussetzungen, Build
+  ChangeLog.md                        Änderungen mit Version und Uhrzeit
+  Struktur.md                         Diese Datei
+  Dokumentation.md                    Technische Dokumentation
+  .vscode/
+    extensions.json                   Empfohlene Erweiterungen
+    tasks.json                        Build und Test
+    launch.json                       Starten und Debuggen
+  Planung/
+    Planung.md                        Originaltexte, Entscheidungen, offene Fragen
+    Diagramme/                        draw.io-Dateien (noch leer)
+    Entwuerfe/                        Skizzen, UI-Entwürfe (noch leer)
+    Notizen/                          (noch leer)
+  Wiki/
+    index.html                        Startseite
+    css/style.css
+    seiten/                           ueberblick, ui, features, technik, offene-fragen
+    dokumente/                        readme, changelog, struktur, dokumentation, planung
+  src/
+    FileLibComander.App/              WPF-App (net10.0-windows), MVVM
+      App.xaml, App.xaml.cs
+      Views/MainWindow.xaml(.cs)      Hauptfenster (leer)
+      ViewModels/MainWindowViewModel.cs
+      Resources/                      Styles, Icons (noch leer)
+    FileLibComander.Core/             Models und Service-Schnittstellen (net10.0)
+      Models/                         (noch leer)
+      Services/                       (noch leer)
+    FileLibComander.Data/             PostgreSQL-Zugriff über EF Core (net10.0)
+      AppDbContext.cs                 Datenbankkontext (noch ohne Tabellen)
+      Repositories/                   (noch leer)
+  tests/
+    FileLibComander.Core.Tests/       xUnit v3 (noch ohne Tests)
+```
+
+## Projektabhängigkeiten
+
+- App -&gt; Core, Data
+- Data -&gt; Core
+- Core.Tests -&gt; Core
+</pre>
+</main></div><footer>Version 0.2.0, Stand 2026-12-08. Inhalte aus der Planung, noch nicht endgültig.</footer></body></html>

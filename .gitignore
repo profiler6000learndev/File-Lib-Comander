@@ -1,0 +1,43 @@
+# Build
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rm64/
+publish/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userprefs
+*.rsuser
+
+# VS Code (Projektkonfiguration bleibt im Repo)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Rider
+.idea/
+
+# NuGet
+*.nupkg
+packages/
+
+# Tests
+TestResults/
+coverage*/
+
+# Lokale Datenbanken
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# Betriebssystem
+Thumbs.db
+.DS_Store

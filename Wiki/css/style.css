@@ -1,0 +1,16 @@
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:#1d1d1f;background:#f6f6f4;line-height:1.55}
+header{background:#22313f;color:#fff;padding:14px 24px}
+header h1{margin:0;font-size:20px;font-weight:600}
+.wrap{display:flex;max-width:1000px;margin:0 auto}
+nav{width:220px;padding:24px 16px;flex-shrink:0}
+nav a{display:block;padding:6px 10px;color:#22313f;text-decoration:none;border-radius:4px}
+nav a:hover{background:#e4e7ea}
+nav a.active{background:#22313f;color:#fff}
+main{flex:1;background:#fff;padding:24px 32px;margin:24px 16px;border:1px solid #ddd;border-radius:6px}
+h2{margin-top:0}
+.hinweis{background:#fff7e0;border-left:4px solid #e0a800;padding:8px 12px}
+.original{background:#f3f3f3;border-left:4px solid #888;padding:8px 12px;font-style:italic}
+footer{text-align:center;font-size:12px;color:#777;padding:12px}
+nav .gruppe{font-size:12px;text-transform:uppercase;color:#777;margin:16px 10px 4px}
+pre.dok{white-space:pre-wrap;font-family:Consolas,monospace;font-size:13px;background:#fafafa;border:1px solid #e3e3e3;padding:12px;border-radius:4px}
+table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:4px 8px;text-align:left}

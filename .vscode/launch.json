@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "File Lib Comander starten",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/FileLibComander.App/bin/Debug/net10.0-windows/FileLibComander.exe",
+      "cwd": "${workspaceFolder}/src/FileLibComander.App",
+      "console": "internalConsole",
+      "stopAtEntry": false
+    }
+  ]
+}

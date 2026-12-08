@@ -1,0 +1,19 @@
+# ChangeLog File Lib Comander
+
+## 0.2.0 - 2026-12-08 15:05 (Europe/Berlin)
+
+- Lokales Git-Repository angelegt, erster Commit; GitHub-Repository File-Lib-Comander (privat) noch anzulegen
+- Lösung FileLibComander.sln mit den Projekten App (WPF, MVVM), Core, Data (EF Core, PostgreSQL) und Core.Tests (xUnit v3)
+- Konfiguration: global.json (.NET 10), .editorconfig, .gitignore, .gitattributes, .vscode (Erweiterungen, Build, Test, Start)
+- Ordner Planung/ mit Diagramme/, Entwuerfe/ und Notizen/ angelegt, Planung.md dorthin verschoben
+- Planung.md um die Entscheidungen (WPF/MVVM, PostgreSQL, Wiki, Planungsordner) und vorläufige Annahmen ergänzt
+- Wiki nach Wiki/ verschoben (Unterordner seiten/ und dokumente/), die Dokumente sind im Wiki enthalten
+- Dokumentation.md neu angelegt, README.md und Struktur.md aktualisiert
+
+## 0.1.0 - 2026-12-08 14:55 (Europe/Berlin)
+
+- Angelegt: Planung.md mit den Originaltexten der Planung und offenen Fragen
+- Angelegt: Struktur.md
+- Angelegt: ChangeLog.md
+- Angelegt: README.md
+- Angelegt: Wiki-Webseite (wiki/index.html, ui.html, features.html, offene-fragen.html, style.css)

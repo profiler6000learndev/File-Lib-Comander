@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>File Lib Comander Wiki - Dokumentation</title><link rel="stylesheet" href="../css/style.css"></head>
+<body><header><h1><a href="../index.html" style="color:#fff;text-decoration:none">File Lib Comander Wiki</a></h1></header><div class="wrap"><nav>
+<div class="gruppe">Wiki</div>
+<a href="../seiten/ueberblick.html">Überblick</a>
+<a href="../seiten/ui.html">UI</a>
+<a href="../seiten/features.html">Features</a>
+<a href="../seiten/technik.html">Technik</a>
+<a href="../seiten/offene-fragen.html">Offene Fragen</a>
+<div class="gruppe">Dokumente</div>
+<a href="../dokumente/readme.html">README</a>
+<a href="../dokumente/planung.html">Planung</a>
+<a href="../dokumente/struktur.html">Struktur</a>
+<a href="../dokumente/dokumentation.html" class="active">Dokumentation</a>
+<a href="../dokumente/changelog.html">ChangeLog</a>
+</nav><main>
+<h2>Dokumentation</h2>
+<p>Quelle: <code>Dokumentation.md</code></p>
+<pre class="dok"># Dokumentation File Lib Comander
+
+Stand: 0.2.0, 2026-12-08 15:05 (Europe/Berlin)
+
+## 1. Zweck
+
+Windows-App zum Arbeiten mit Dateien und Bibliotheken. Die fachliche Planung steht in [Planung/Planung.md](Planung/Planung.md).
+
+## 2. Architektur
+
+Die Lösung besteht aus drei Schichten und einem Testprojekt:
+
+| Projekt | Aufgabe | Ziel |
+|---|---|---|
+| FileLibComander.App | Oberfläche, WPF nach MVVM | net10.0-windows |
+| FileLibComander.Core | Models und Service-Schnittstellen, ohne UI und ohne Datenbank | net10.0 |
+| FileLibComander.Data | Datenbankzugriff (PostgreSQL über EF Core) | net10.0 |
+| FileLibComander.Core.Tests | Unit-Tests für Core | net10.0 |
+
+Abhängigkeiten: App -&gt; Core, Data; Data -&gt; Core.
+
+### MVVM
+
+- Views (`App/Views`): XAML ohne Logik im Code-Behind, außer dem Setzen des DataContext
+- ViewModels (`App/ViewModels`): erben von `ObservableObject` (CommunityToolkit.Mvvm). Eigenschaften werden mit `[ObservableProperty]` erzeugt, Befehle mit `[RelayCommand]`.
+- Models (`Core/Models`): reine Datenklassen
+
+### Datenbank
+
+- PostgreSQL, Zugriff über Entity Framework Core mit dem Npgsql-Provider
+- `AppDbContext` in `Data/` enthält noch keine Tabellen
+- Die Verbindungszeichenfolge ist noch nicht festgelegt (offen)
+
+## 3. Abhängigkeiten (NuGet)
+
+| Paket | Version | Projekt | Status |
+|---|---|---|---|
+| CommunityToolkit.Mvvm | 8.4.2 | App | vorläufig |
+| Microsoft.EntityFrameworkCore | 10.0.15 | Data | vorläufig |
+| Npgsql.EntityFrameworkCore.PostgreSQL | 10.0.4 | Data | vorläufig |
+| Microsoft.EntityFrameworkCore.Design | 10.0.15 | Data | vorläufig |
+| Microsoft.NET.Test.Sdk | 18.12.0 | Core.Tests | vorläufig |
+| xunit.v3 | 4.0.4 | Core.Tests | vorläufig |
+| xunit.runner.visualstudio | 4.0.2 | Core.Tests | vorläufig |
+
+## 4. Entwicklungsumgebung
+
+Siehe [README.md](README.md), Abschnitt Voraussetzungen.
+
+## 5. Wiki
+
+`Wiki/index.html` lässt sich direkt im Browser öffnen. Unter `Wiki/dokumente/` liegen die Markdown-Dokumente als HTML-Seiten. Ändert sich ein Dokument, muss die passende Seite mit aktualisiert werden.
+
+## 6. Konventionen
+
+- Codestil nach `.editorconfig` (4 Leerzeichen, file-scoped Namespaces, CRLF für Code)
+- Jede Änderung bekommt einen Eintrag in `ChangeLog.md` mit Version und Uhrzeit
+- Struktur.md und Dokumentation.md werden bei Strukturänderungen mitgepflegt
+</pre>
+</main></div><footer>Version 0.2.0, Stand 2026-12-08. Inhalte aus der Planung, noch nicht endgültig.</footer></body></html>

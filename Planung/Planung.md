@@ -73,3 +73,21 @@ Zusammengefasst:
 Es ist zu trennen einmal die Library und einmal der Explorer, die API und das Backend ist zu trennen.
 
 Anmerkung: Es sind unterschiedliche Features. Das eine ist der Datei-Explorer, in dem man bearbeiten kann. Und das andere ist die Library, die für sich privat angelegt wird.
+
+---
+
+## Issue-Kategorien (GitHub-Labels), festgelegt 2026-12-09
+
+Namensformat: Hauptkategorie als eigenes Label, Unterkategorien als "Haupt: Unter". Unterkategorien haben jeweils eine hellere Farbe der Hauptkategorie. Die Standard-Labels von GitHub bleiben unverändert.
+
+| Hauptkategorie | Farbe | Unterkategorien | Farbe Unter |
+|---|---|---|---|
+| Features | #0E8A16 | Explorer, Library, Explorer/Library | #C2EDC6 |
+| Architektur | #5319E7 | Frontend, API, Backend, Configuration, Projektstruktur | #D8C8FA |
+| documentation (GitHub-Standard-Label) | #0075CA | ChangeLog, Blog, Wiki, Planung, Documents | #B3E5FC |
+| Technik | #D93F0B | Building, Tests, Release | #FAD3C2 |
+| Bugs | #B60205 | keine | |
+| To-Dos | #FBCA04 | keine | |
+| All Other | #6E7781 | keine | |
+
+Hinweis: Bei documentation heißen die Unterlabels "Documentation: ChangeLog" usw. Issues sind noch nicht angelegt.

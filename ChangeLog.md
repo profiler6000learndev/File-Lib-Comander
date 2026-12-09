@@ -1,5 +1,11 @@
 # ChangeLog File Lib Comander
 
+## 0.2.3 - 2026-12-09 20:11 (Europe/Berlin)
+
+- Planung/Planung.md: Abschnitt "Issue-Kategorien" mit Haupt- und Unterkategorien und Label-Farben angehängt (bestehende Texte unverändert)
+- Wiki/dokumente/planung.html und Wiki/dokumente/changelog.html entsprechend aktualisiert
+- Keine Code- oder Strukturänderung
+
 ## 0.2.1 - 2026-12-09 11:21 (Europe/Berlin)
 
 - Planung/Planung.md: Notiz zur Trennung von Library und Explorer sowie API und Backend wortgetreu angehängt

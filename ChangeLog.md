@@ -1,5 +1,12 @@
 # ChangeLog File Lib Comander
 
+## 0.2.1 - 2026-12-09 11:21 (Europe/Berlin)
+
+- Planung/Planung.md: Notiz zur Trennung von Library und Explorer sowie API und Backend wortgetreu angehängt
+- Planung/Planung.md: Anmerkung zu den unterschiedlichen Features (Datei-Explorer, private Library) im selben Eintrag wortgetreu angehängt
+- Wiki/dokumente/planung.html entsprechend aktualisiert
+- Keine Code- oder Strukturänderung
+
 ## 0.2.0 - 2026-12-08 15:05 (Europe/Berlin)
 
 - GitHub-Repository File-Lib-Comander angelegt (vom Nutzer, derzeit öffentlich), erster Commit gepusht

@@ -65,3 +65,11 @@ Zusammengefasst:
 8. Bestätigung der vorläufigen Annahmen oben (CommunityToolkit.Mvvm, EF Core).
 9. PostgreSQL lokal installiert oder in Docker?
 10. Wird eine Lizenzdatei benötigt?
+
+---
+
+## Notiz 2026-12-09 11:21 (Europe/Berlin)
+
+Es ist zu trennen einmal die Library und einmal der Explorer, die API und das Backend ist zu trennen.
+
+Anmerkung: Es sind unterschiedliche Features. Das eine ist der Datei-Explorer, in dem man bearbeiten kann. Und das andere ist die Library, die für sich privat angelegt wird.

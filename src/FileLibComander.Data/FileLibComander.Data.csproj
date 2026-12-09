@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <!-- Vorläufige Annahme: Entity Framework Core mit Npgsql für PostgreSQL -->
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">

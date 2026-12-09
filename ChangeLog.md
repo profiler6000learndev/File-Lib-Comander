@@ -1,5 +1,9 @@
 # ChangeLog File Lib Comander
 
+## 0.2.2 - 2026-12-09 18:40 (Europe/Berlin)
+
+- NuGet-Paket CommunityToolkit.Mvvm 8.4.2 als PackageReference eingetragen in FileLibComander.Core, FileLibComander.Data und FileLibComander.Core.Tests (lokal vom Nutzer ergänzt, übernommen)
+
 ## 0.2.1 - 2026-12-09 11:21 (Europe/Berlin)
 
 - Planung/Planung.md: Notiz zur Trennung von Library und Explorer sowie API und Backend wortgetreu angehängt

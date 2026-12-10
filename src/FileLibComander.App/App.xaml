@@ -3,5 +3,12 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="Views/MainWindow.xaml">
     <Application.Resources>
+        <!-- Design-Tokens aus Planung/Entwuerfe/design-entwurf-frontend.md -->
+        <SolidColorBrush x:Key="Base.Stein" Color="#DEDFDA"/>
+        <SolidColorBrush x:Key="Base.Papier" Color="#F2F3EF"/>
+        <SolidColorBrush x:Key="Ink.Tinte" Color="#1C2320"/>
+        <SolidColorBrush x:Key="Ink.Grau" Color="#5E6A65"/>
+        <SolidColorBrush x:Key="Explorer.Schiefer" Color="#3A4A5C"/>
+        <SolidColorBrush x:Key="Library.Tiefsee" Color="#1F5C5A"/>
     </Application.Resources>
 </Application>

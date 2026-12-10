@@ -17,6 +17,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- ChangeLog wird in die App eingebettet und im Versionspanel angezeigt -->
+    <EmbeddedResource Include="..\..\ChangeLog.md" LogicalName="ChangeLog.md" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\FileLibComander.Core\FileLibComander.Core.csproj" />
     <ProjectReference Include="..\FileLibComander.Data\FileLibComander.Data.csproj" />
   </ItemGroup>

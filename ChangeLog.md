@@ -1,5 +1,10 @@
 # ChangeLog File Lib Comander
 
+## 0.2.3 - 2026-12-09 20:11 (Europe/Berlin)
+
+- Planung/Planung.md: Abschnitt "Issue-Kategorien" mit Haupt- und Unterkategorien und Label-Farben angehängt (bestehende Texte unverändert)
+- Wiki/dokumente/planung.html und Wiki/dokumente/changelog.html entsprechend aktualisiert
+- Keine Code- oder Strukturänderung
 ## 0.2.2 - 2026-12-09 18:40 (Europe/Berlin)
 
 - NuGet-Paket CommunityToolkit.Mvvm 8.4.2 als PackageReference eingetragen in FileLibComander.Core, FileLibComander.Data und FileLibComander.Core.Tests (lokal vom Nutzer ergänzt, übernommen)

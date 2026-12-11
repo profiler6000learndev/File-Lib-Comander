@@ -1,6 +1,6 @@
 # Projektstruktur File Lib Comander
 
-Stand: 0.2.0, 2026-12-08 15:05 (Europe/Berlin)
+Stand: 0.2.5, 2026-12-11 04:51 (Europe/Berlin)
 
 ```
 File-Lib-Comander/
@@ -30,17 +30,24 @@ File-Lib-Comander/
   src/
     FileLibComander.App/              WPF-App (net10.0-windows), MVVM
       App.xaml, App.xaml.cs
-      Views/MainWindow.xaml(.cs)      Hauptfenster (leer)
+      Views/MainWindow.xaml(.cs)      Hauptfenster mit Menü, Startfenster und Fensterbereich
+      Views/ExplorerView.xaml(.cs)    Dateiexplorer (Arbeitsplatz, Ordner, Pfadleiste, Dateiliste)
       ViewModels/MainWindowViewModel.cs
+      ViewModels/ExplorerWindowViewModel.cs
+      ViewModels/FileClipboard.cs     Zwischenablage für Kopieren, Ausschneiden, Einfügen
+      Services/IDialogService.cs      Rückfragen an den Nutzer (Löschen)
       Resources/                      Styles, Icons (noch leer)
     FileLibComander.Core/             Models und Service-Schnittstellen (net10.0)
-      Models/                         (noch leer)
-      Services/                       (noch leer)
+      Models/FileSystemEntry.cs       Laufwerk, Ordner oder Datei
+      Services/IFileSystemService.cs  Schnittstelle für das Dateisystem
+      Services/FileSystemService.cs   Laufwerke und Ordnerinhalte lesen
+      Services/SizeFormatter.cs       Größen lesbar formatieren
+      (Erstellen, Kopieren, Verschieben, Löschen im FileSystemService)
     FileLibComander.Data/             PostgreSQL-Zugriff über EF Core (net10.0)
       AppDbContext.cs                 Datenbankkontext (noch ohne Tabellen)
       Repositories/                   (noch leer)
   tests/
-    FileLibComander.Core.Tests/       xUnit v3 (noch ohne Tests)
+    FileLibComander.Core.Tests/       xUnit v3 (FileSystemServiceTests.cs)
 ```
 
 ## Projektabhängigkeiten

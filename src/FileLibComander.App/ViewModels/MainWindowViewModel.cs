@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using FileLibComander.App.Services;
+using FileLibComander.Core.Services;
 
 namespace FileLibComander.App.ViewModels;
 
@@ -12,19 +14,39 @@ public enum WindowKind
 
 public sealed class OpenWindowItem
 {
-    public OpenWindowItem(WindowKind kind)
+    public OpenWindowItem(WindowKind kind, IFileSystemService fileSystem, FileClipboard clipboard, IDialogService dialogs)
     {
         Kind = kind;
+        // Explorer zeigt das Dateisystem; Library ist noch ein Platzhalter.
+        Content = kind == WindowKind.Explorer
+            ? new ExplorerWindowViewModel(fileSystem, clipboard, dialogs)
+            : "Inhalt folgt";
     }
 
     public WindowKind Kind { get; }
 
     public string Title => Kind == WindowKind.Explorer ? "Explorer" : "Library";
+
+    // Inhalt des Fensters: ExplorerWindowViewModel oder Text-Platzhalter.
+    public object Content { get; }
 }
 
 public partial class MainWindowViewModel : ObservableObject
 {
     public const int MaxWindows = 4;
+
+    private readonly IFileSystemService _fileSystem;
+    private readonly IDialogService _dialogs;
+
+    public MainWindowViewModel() : this(new FileSystemService(), new DialogService())
+    {
+    }
+
+    public MainWindowViewModel(IFileSystemService fileSystem, IDialogService dialogs)
+    {
+        _fileSystem = fileSystem;
+        _dialogs = dialogs;
+    }
 
     [ObservableProperty]
     private string _title = "File Lib Comander";
@@ -38,6 +60,17 @@ public partial class MainWindowViewModel : ObservableObject
 
     [ObservableProperty]
     private string _changelogText = string.Empty;
+
+    // Zwischenablage für alle Explorer-Fenster.
+    public FileClipboard Clipboard { get; } = new();
+
+    // Der Explorer, dessen Icons in der Arbeitsleiste gelten (der zuletzt angeklickte).
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasActiveExplorer))]
+    private ExplorerWindowViewModel? _activeExplorer;
+
+    // Solange ein Explorer aktiv ist, zeigt die Arbeitsleiste die Icons statt des Titels.
+    public bool HasActiveExplorer => ActiveExplorer is not null;
 
     // Klick auf die Versionsnummer: ChangeLog im Panel rechts anzeigen.
     [RelayCommand]
@@ -75,19 +108,27 @@ public partial class MainWindowViewModel : ObservableObject
     private void NewWindow(WindowKind kind)
     {
         OpenWindows.Clear();
-        OpenWindows.Add(new OpenWindowItem(kind));
-        UpdateLayout();
+        ActiveExplorer = null;
+        AddItem(kind);
     }
 
     // Ansicht > Fenster hinzufügen: bis zu MaxWindows Fenster insgesamt.
     [RelayCommand(CanExecute = nameof(CanAddWindow))]
-    private void AddWindow(WindowKind kind)
-    {
-        OpenWindows.Add(new OpenWindowItem(kind));
-        UpdateLayout();
-    }
+    private void AddWindow(WindowKind kind) => AddItem(kind);
 
     private bool CanAddWindow() => OpenWindows.Count < MaxWindows;
+
+    private void AddItem(WindowKind kind)
+    {
+        var item = new OpenWindowItem(kind, _fileSystem, Clipboard, _dialogs);
+        OpenWindows.Add(item);
+        if (item.Content is ExplorerWindowViewModel explorer)
+        {
+            explorer.Activated += (_, _) => ActiveExplorer = explorer;
+            ActiveExplorer = explorer;
+        }
+        UpdateLayout();
+    }
 
     private void UpdateLayout()
     {

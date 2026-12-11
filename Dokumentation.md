@@ -1,6 +1,6 @@
 # Dokumentation File Lib Comander
 
-Stand: 0.2.0, 2026-12-08 15:05 (Europe/Berlin)
+Stand: 0.2.5, 2026-12-11 04:51 (Europe/Berlin)
 
 ## 1. Zweck
 
@@ -31,6 +31,12 @@ Abhängigkeiten: App -> Core, Data; Data -> Core.
 - `AppDbContext` in `Data/` enthält noch keine Tabellen
 - Die Verbindungszeichenfolge ist noch nicht festgelegt (offen)
 
+### Explorer
+
+- Dateizugriff über `IFileSystemService` (Core), Umsetzung `FileSystemService`: Laufwerke, Ordnerinhalte, Erstellen, Kopieren, Verschieben und Löschen
+- `ExplorerWindowViewModel` (App) hält Pfad, Einträge, Auswahl und Befehle. Die Zwischenablage ist `FileClipboard`, Rückfragen laufen über `IDialogService`.
+- Der zuletzt angeklickte Explorer ist `MainWindowViewModel.ActiveExplorer`. Seine Befehle stehen als Icons in der Arbeitsleiste.
+
 ## 3. Abhängigkeiten (NuGet)
 
 | Paket | Version | Projekt | Status |
@@ -39,9 +45,9 @@ Abhängigkeiten: App -> Core, Data; Data -> Core.
 | Microsoft.EntityFrameworkCore | 10.0.15 | Data | vorläufig |
 | Npgsql.EntityFrameworkCore.PostgreSQL | 10.0.4 | Data | vorläufig |
 | Microsoft.EntityFrameworkCore.Design | 10.0.15 | Data | vorläufig |
-| Microsoft.NET.Test.Sdk | 18.12.0 | Core.Tests | vorläufig |
 | xunit.v3 | 4.0.4 | Core.Tests | vorläufig |
-| xunit.runner.visualstudio | 4.0.2 | Core.Tests | vorläufig |
+
+Tests laufen mit `dotnet test`. Die `global.json` stellt den Testrunner auf Microsoft.Testing.Platform, der VSTest-Weg wird ab .NET 10 SDK nicht mehr unterstützt.
 
 ## 4. Entwicklungsumgebung
 

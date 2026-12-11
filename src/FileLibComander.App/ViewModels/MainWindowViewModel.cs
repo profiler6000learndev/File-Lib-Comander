@@ -120,6 +120,9 @@ public partial class MainWindowViewModel : ObservableObject
 
     private void AddItem(WindowKind kind)
     {
+        // Ein neues Fenster soll sichtbar sein: ein offenes ChangeLog-Overlay wird geschlossen.
+        ShowChangelog = false;
+
         var item = new OpenWindowItem(kind, _fileSystem, Clipboard, _dialogs);
         OpenWindows.Add(item);
         if (item.Content is ExplorerWindowViewModel explorer)

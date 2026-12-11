@@ -109,3 +109,7 @@ Umsetzungsentscheidungen (Stand 2026-12-11):
 - Kopieren und Ausschneiden merken die Auswahl in einer Zwischenablage. Einfügen kopiert bzw. verschiebt in den aktuellen Ordner. "Verschieben" und "Ausschneiden" sind ein Icon.
 - Löschen ist endgültig nach Rückfrage, nicht über den Papierkorb.
 - Umsetzung und Umfang: siehe Issue #9 (GitHub).
+
+## Notiz 2026-12-11 (Europe/Berlin): Hinweis zu Issues
+
+Der Hinweis im Abschnitt "Issue-Kategorien" (Originaltext oben, unverändert) "Issues sind noch nicht angelegt" ist überholt. Issues sind inzwischen angelegt, mit den Labels aus der Tabelle oben: #9 (Explorer, Features: Explorer, Architektur: Frontend, Technik: Tests) und #10 (To-Do, To-Dos).

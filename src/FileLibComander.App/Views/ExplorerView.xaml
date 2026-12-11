@@ -1,0 +1,78 @@
+<UserControl x:Class="FileLibComander.App.Views.ExplorerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource Base.Papier}"
+             PreviewMouseDown="UserControl_PreviewMouseDown">
+    <UserControl.InputBindings>
+        <KeyBinding Key="Enter" Command="{Binding OpenSelectedCommand}"/>
+        <KeyBinding Key="Delete" Command="{Binding DeleteCommand}"/>
+        <KeyBinding Key="C" Modifiers="Ctrl" Command="{Binding CopyCommand}"/>
+        <KeyBinding Key="X" Modifiers="Ctrl" Command="{Binding CutCommand}"/>
+        <KeyBinding Key="V" Modifiers="Ctrl" Command="{Binding PasteCommand}"/>
+        <KeyBinding Key="A" Modifiers="Ctrl" Command="{Binding SelectAllCommand}"/>
+    </UserControl.InputBindings>
+    <DockPanel>
+        <!-- Pfadleiste: ↑ zum übergeordneten Ordner, Pfad, Aktualisieren -->
+        <Grid DockPanel.Dock="Top" Margin="6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Button Content="↑" Padding="10,2" Margin="0,0,6,0" Command="{Binding GoUpCommand}"/>
+            <Border Grid.Column="1" BorderBrush="{StaticResource Ink.Grau}" BorderThickness="1"
+                    Padding="6,3" Background="{StaticResource Base.Papier}">
+                <TextBlock Text="{Binding PathText}" Foreground="{StaticResource Ink.Tinte}"
+                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            </Border>
+            <Button Grid.Column="2" Content="Aktualisieren" Padding="10,2" Margin="6,0,0,0"
+                    Command="{Binding RefreshCommand}"/>
+        </Grid>
+
+        <!-- Fehlerzeile: nur sichtbar, wenn etwas nicht geklappt hat -->
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource Base.Stein}" Padding="8,4">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding HasError}" Value="True">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource Ink.Tinte}" TextWrapping="Wrap"/>
+        </Border>
+
+        <!-- Dateiliste: Name, Größe, Erstellt, Geändert, Typ, Rechte -->
+        <ListView ItemsSource="{Binding Entries}" SelectionMode="Extended"
+                  Background="{StaticResource Base.Papier}" BorderThickness="0"
+                  Foreground="{StaticResource Ink.Tinte}">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="Padding" Value="4,2"/>
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="BorderThickness" Value="0"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}"/>
+                    <EventSetter Event="MouseDoubleClick" Handler="ListViewItem_MouseDoubleClick"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="{StaticResource Base.Stein}"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Name" Width="220" DisplayMemberBinding="{Binding Name}"/>
+                    <GridViewColumn Header="Größe" Width="170" DisplayMemberBinding="{Binding Size}"/>
+                    <GridViewColumn Header="Erstellt" Width="130" DisplayMemberBinding="{Binding Created}"/>
+                    <GridViewColumn Header="Geändert" Width="130" DisplayMemberBinding="{Binding Modified}"/>
+                    <GridViewColumn Header="Typ" Width="110" DisplayMemberBinding="{Binding Type}"/>
+                    <GridViewColumn Header="Rechte" Width="130" DisplayMemberBinding="{Binding Rights}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </DockPanel>
+</UserControl>

@@ -2,11 +2,27 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:FileLibComander.App.ViewModels"
+        xmlns:views="clr-namespace:FileLibComander.App.Views"
         Title="{Binding Title}" Height="760" Width="1200"
         MinHeight="600" MinWidth="960"
         WindowStartupLocation="CenterScreen"
         WindowState="Maximized">
     <Window.Resources>
+        <!-- Icon-Schaltflächen der Arbeitsleiste: Segoe MDL2 Assets, quadratisch, flach -->
+        <Style x:Key="ToolbarIcon" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Width" Value="40"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Margin" Value="2,0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Inhalt eines Explorer-Fensters: Dateiliste mit Pfadleiste -->
+        <DataTemplate DataType="{x:Type vm:ExplorerWindowViewModel}">
+            <views:ExplorerView/>
+        </DataTemplate>
+
         <!-- Flache Buttons nach Design-Entwurf: scharfe Kanten, Papier-Fläche, Stein beim Hover -->
         <Style TargetType="Button">
             <Setter Property="Background" Value="{StaticResource Base.Papier}"/>
@@ -86,12 +102,58 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- Arbeitsleiste (Platzhalter, ca. 20 %), volle Breite oben -->
+            <!-- Arbeitsleiste (ca. 20 %), volle Breite oben: Titel, solange kein Explorer aktiv ist;
+                 sonst die Icons des aktiven Explorers -->
             <Border Grid.Row="0" Grid.ColumnSpan="2" Background="{StaticResource Base.Papier}"
                     BorderBrush="{StaticResource Base.Stein}" BorderThickness="0,0,0,1">
-                <TextBlock Text="File Lib Comander" FontSize="28" FontWeight="SemiBold"
-                           Foreground="{StaticResource Ink.Tinte}"
-                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <Grid>
+                    <TextBlock Text="File Lib Comander" FontSize="28" FontWeight="SemiBold"
+                               Foreground="{StaticResource Ink.Tinte}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Visible"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasActiveExplorer}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+
+                    <!-- Explorer-Icons: wirken auf den aktiven Explorer -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasActiveExplorer}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+
+                        <Button Style="{StaticResource ToolbarIcon}" Content="&#xE7C3;" ToolTip="Neue Datei"
+                                Command="{Binding ActiveExplorer.NewFileCommand}"/>
+                        <Button Style="{StaticResource ToolbarIcon}" Content="&#xE8B7;" ToolTip="Neuer Ordner"
+                                Command="{Binding ActiveExplorer.NewFolderCommand}"/>
+                        <Separator Margin="6,4" Width="1" Background="{StaticResource Ink.Grau}"/>
+                        <Button Style="{StaticResource ToolbarIcon}" Content="&#xE8B3;" ToolTip="Alles markieren"
+                                Command="{Binding ActiveExplorer.SelectAllCommand}"/>
+                        <Button Style="{StaticResource ToolbarIcon}" Content="&#xE8C8;" ToolTip="Kopieren"
+                                Command="{Binding ActiveExplorer.CopyCommand}"/>
+                        <Button Style="{StaticResource ToolbarIcon}" Content="&#xE8C6;" ToolTip="Ausschneiden (verschieben)"
+                                Command="{Binding ActiveExplorer.CutCommand}"/>
+                        <Button Style="{StaticResource ToolbarIcon}" Content="&#xE77F;" ToolTip="Einfügen"
+                                Command="{Binding ActiveExplorer.PasteCommand}"
+                                IsEnabled="{Binding Clipboard.HasItems}"/>
+                        <Separator Margin="6,4" Width="1" Background="{StaticResource Ink.Grau}"/>
+                        <Button Style="{StaticResource ToolbarIcon}" Content="&#xE74D;" ToolTip="Löschen"
+                                Command="{Binding ActiveExplorer.DeleteCommand}"/>
+                    </StackPanel>
+                </Grid>
             </Border>
 
             <!-- Linkes Menü-Panel: unter der Arbeitsleiste, immer sichtbar -->
@@ -160,7 +222,9 @@
                                                 Background="{StaticResource Explorer.Schiefer}">
                                             <TextBlock Text="{Binding Title}" Foreground="White" FontWeight="SemiBold"/>
                                         </Border>
-                                        <TextBlock Text="Inhalt folgt" Foreground="{StaticResource Ink.Grau}" Margin="8"/>
+                                        <!-- Explorer: ExplorerView; Library: Platzhaltertext -->
+                                        <ContentControl Content="{Binding Content}"
+                                                        Foreground="{StaticResource Ink.Grau}" Margin="8"/>
                                     </DockPanel>
                                 </Border>
                                 <DataTemplate.Triggers>

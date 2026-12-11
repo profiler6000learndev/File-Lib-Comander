@@ -1,5 +1,26 @@
 # ChangeLog File Lib Comander
 
+## 0.2.5 - 2026-12-11 04:51 (Europe/Berlin)
+
+- Arbeitsleiste oben: Solange ein Explorer aktiv ist, verschwindet der Titel und Icons erscheinen: neue Datei, neuer Ordner, alles markieren, kopieren, ausschneiden (verschieben), einfügen, löschen
+- Zwischenablage: Kopieren und Ausschneiden merken die Auswahl, Einfügen kopiert bzw. verschiebt in den aktuellen Ordner
+- Dateiliste zeigt Name, Größe, Erstellt, Geändert, Typ und Rechte; Mehrfachauswahl möglich
+- Tastenkürzel: Entf (löschen), Strg+C, Strg+X, Strg+V, Strg+A, Enter (öffnen)
+- Löschen nach Rückfrage, endgültig (nicht in den Papierkorb)
+- Core: FileSystemService um Erstellen, Kopieren, Verschieben und Löschen erweitert; Tests in FileOperationTests.cs (17 Tests insgesamt)
+- Testprojekt auf den Microsoft.Testing.Platform-Runner umgestellt (global.json, Test-Projektdatei)
+- Planung/Planung.md: Notiz zum Explorer mit den Anforderungen und Umsetzungsentscheidungen angehängt
+- GitHub-Issue #9 angelegt (Labels: Features: Explorer, Architektur: Frontend, Technik: Tests)
+
+## 0.2.4 - 2026-12-11 04:27 (Europe/Berlin)
+
+- Explorer-Fenster zeigt jetzt einen Dateiexplorer statt des Platzhalters: Startansicht "Arbeitsplatz" mit den Laufwerken, Doppelklick oder Enter öffnet Ordner, "↑" geht eine Ebene hoch, Pfadleiste und "Aktualisieren"
+- Fehlende Ordnerrechte oder nicht vorhandene Ordner zeigen eine Meldung statt eines Absturzes
+- Core: Models/FileSystemEntry.cs, Services/IFileSystemService.cs, Services/FileSystemService.cs, Services/SizeFormatter.cs
+- App: ViewModels/ExplorerWindowViewModel.cs, Views/ExplorerView.xaml(.cs), MainWindow zeigt die Ansicht im Explorer-Fenster
+- Tests: FileSystemServiceTests.cs mit 9 Tests (Sortierung, Fehlerfälle, Eltern-Ordner, Größenformat)
+- Library-Fenster unverändert (Platzhalter)
+
 ## 0.2.3 - 2026-12-09 20:11 (Europe/Berlin)
 
 - Planung/Planung.md: Abschnitt "Issue-Kategorien" mit Haupt- und Unterkategorien und Label-Farben angehängt (bestehende Texte unverändert)

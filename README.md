@@ -2,7 +2,7 @@
 
 Windows-App in C# (WPF, MVVM) mit PostgreSQL als Datenbank im Hintergrund.
 
-Status: Gerüst, Version 0.2.0. Es sind noch keine Features umgesetzt.
+Status: Version 0.2.5. Umgesetzt sind das Hauptmenü und der Explorer mit Arbeitsplatz, Dateiliste und Icon-Leiste (Issue #9). Library und Datenbank folgen.
 
 ## Geplante Funktionen (vorläufig)
 
@@ -23,7 +23,7 @@ Details stehen in [Planung/Planung.md](Planung/Planung.md).
 | MVVM-Bibliothek | CommunityToolkit.Mvvm | vorläufig |
 | Datenbank | PostgreSQL | entschieden |
 | Datenzugriff | Entity Framework Core mit Npgsql | vorläufig |
-| Tests | xUnit v3 | vorläufig |
+| Tests | xUnit v3, Testlauf mit Microsoft.Testing.Platform | vorläufig |
 
 ## Voraussetzungen
 

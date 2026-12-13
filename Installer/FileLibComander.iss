@@ -3,7 +3,10 @@
 ; Version aus der App (src\FileLibComander.App\FileLibComander.App.csproj) hier von Hand mitpflegen.
 
 #define AppName "File Lib Comander"
-#define AppVersion "0.2.21"
+; Die Pipeline übergibt die Version per /DAppVersion=... (siehe .github/workflows/installer.yml)
+#ifndef AppVersion
+  #define AppVersion "0.2.21"
+#endif
 #define AppPublisher "Enrico Meister"
 #define AppExe "FileLibComander.exe"
 

@@ -1,5 +1,11 @@
 # ChangeLog File Lib Comander
 
+## 0.2.21 - 2026-12-13 16:45 (Europe/Berlin)
+
+- Installer: Auswahl, ob ein Startmenü-Eintrag (standardmäßig an) und/oder eine Desktop-Verknüpfung (standardmäßig aus) erstellt wird
+- Installer: Lizenz (MIT) wird vor der Installation angezeigt und muss akzeptiert werden
+- Datei > Deinstallieren: startet den Deinstallierer des Setups nach Rückfrage und beendet die App (nur bei installierter Version)
+
 ## 0.2.20 - 2026-12-13 16:30 (Europe/Berlin)
 
 - Im Abschnitt "Was ist Neu?" steht fett der Hinweis, dass der ausführliche Changelog per Klick auf die Versionsnummer rechts unten geöffnet wird

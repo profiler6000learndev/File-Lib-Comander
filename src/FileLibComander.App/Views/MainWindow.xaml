@@ -36,6 +36,8 @@
                 <MenuItem Header="_Optionen" Command="{Binding ShowOptionsCommand}"/>
                 <MenuItem Header="E_xportieren" IsEnabled="False"/>
                 <MenuItem Header="_Importieren" IsEnabled="False"/>
+                <Separator/>
+                <MenuItem Header="_Deinstallieren" Command="{Binding UninstallCommand}"/>
             </MenuItem>
             <MenuItem Header="_Ansicht">
                 <MenuItem Header="Fenster _hinzufügen">

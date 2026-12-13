@@ -1,8 +1,7 @@
 <UserControl x:Class="FileLibComander.App.Views.ExplorerView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             Background="{StaticResource Base.Papier}"
-             PreviewMouseDown="UserControl_PreviewMouseDown">
+             Background="{StaticResource Base.Papier}">
     <UserControl.InputBindings>
         <KeyBinding Key="Enter" Command="{Binding OpenSelectedCommand}"/>
         <KeyBinding Key="Delete" Command="{Binding DeleteCommand}"/>
@@ -12,6 +11,26 @@
         <KeyBinding Key="A" Modifiers="Ctrl" Command="{Binding SelectAllCommand}"/>
     </UserControl.InputBindings>
     <DockPanel>
+        <!-- Icons des Explorers: zentriert über dem Explorer-Fenster -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6,0,0">
+            <Button Style="{StaticResource ToolbarIcon}" Content="&#xE7C3;" ToolTip="Neue Datei"
+                    Command="{Binding NewFileCommand}"/>
+            <Button Style="{StaticResource ToolbarIcon}" Content="&#xE8B7;" ToolTip="Neuer Ordner"
+                    Command="{Binding NewFolderCommand}"/>
+            <Separator Margin="6,4" Width="1" Background="{StaticResource Ink.Grau}"/>
+            <Button Style="{StaticResource ToolbarIcon}" Content="&#xE8B3;" ToolTip="Alles markieren"
+                    Command="{Binding SelectAllCommand}"/>
+            <Button Style="{StaticResource ToolbarIcon}" Content="&#xE8C8;" ToolTip="Kopieren"
+                    Command="{Binding CopyCommand}"/>
+            <Button Style="{StaticResource ToolbarIcon}" Content="&#xE8C6;" ToolTip="Ausschneiden (verschieben)"
+                    Command="{Binding CutCommand}"/>
+            <Button Style="{StaticResource ToolbarIcon}" Content="&#xE77F;" ToolTip="Einfügen"
+                    Command="{Binding PasteCommand}" IsEnabled="{Binding Clipboard.HasItems}"/>
+            <Separator Margin="6,4" Width="1" Background="{StaticResource Ink.Grau}"/>
+            <Button Style="{StaticResource ToolbarIcon}" Content="&#xE74D;" ToolTip="Löschen"
+                    Command="{Binding DeleteCommand}"/>
+        </StackPanel>
+
         <!-- Pfadleiste: ↑ zum übergeordneten Ordner, Pfad, Aktualisieren -->
         <Grid DockPanel.Dock="Top" Margin="6">
             <Grid.ColumnDefinitions>
@@ -19,13 +38,13 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <Button Content="↑" Padding="10,2" Margin="0,0,6,0" Command="{Binding GoUpCommand}"/>
+            <Button Content="↑" ToolTip="Eine Ebene höher" Padding="10,2" Margin="0,0,6,0" Command="{Binding GoUpCommand}"/>
             <Border Grid.Column="1" BorderBrush="{StaticResource Ink.Grau}" BorderThickness="1"
                     Padding="6,3" Background="{StaticResource Base.Papier}">
                 <TextBlock Text="{Binding PathText}" Foreground="{StaticResource Ink.Tinte}"
                            VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
             </Border>
-            <Button Grid.Column="2" Content="Aktualisieren" Padding="10,2" Margin="6,0,0,0"
+            <Button Grid.Column="2" Content="Aktualisieren" ToolTip="Ordnerinhalt neu einlesen" Padding="10,2" Margin="6,0,0,0"
                     Command="{Binding RefreshCommand}"/>
         </Grid>
 
@@ -45,7 +64,9 @@
         </Border>
 
         <!-- Dateiliste: Name, Größe, Erstellt, Geändert, Typ, Rechte -->
-        <ListView ItemsSource="{Binding Entries}" SelectionMode="Extended"
+        <ListView x:Name="FileList" ItemsSource="{Binding Entries}" SelectionMode="Extended"
+                  PreviewMouseLeftButtonDown="FileList_PreviewMouseLeftButtonDown"
+                  PreviewMouseMove="FileList_PreviewMouseMove"
                   Background="{StaticResource Base.Papier}" BorderThickness="0"
                   Foreground="{StaticResource Ink.Tinte}">
             <ListView.ItemContainerStyle>

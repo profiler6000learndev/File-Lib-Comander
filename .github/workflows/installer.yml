@@ -1,0 +1,57 @@
+name: Installer bauen
+
+# Läuft bei Pushes auf main und bei Tags v* (dann mit Release), bei Pull Requests und manuell.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v4
+
+      - name: .NET einrichten
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Tests (Core)
+        run: dotnet test tests/FileLibComander.Core.Tests/FileLibComander.Core.Tests.csproj -c Release
+
+      - name: App veröffentlichen (win-x64, framework-abhängig)
+        run: dotnet publish src/FileLibComander.App/FileLibComander.App.csproj -c Release -r win-x64 --self-contained false -o publish/win-x64
+
+      - name: Inno Setup installieren
+        run: choco install innosetup -y --no-progress
+
+      - name: Setup bauen
+        shell: pwsh
+        run: |
+          # Version aus der App-Projektdatei, damit Setup und App übereinstimmen
+          [xml]$proj = Get-Content src/FileLibComander.App/FileLibComander.App.csproj
+          $version = $proj.Project.PropertyGroup | ForEach-Object { $_.Version } | Where-Object { $_ } | Select-Object -First 1
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" Installer\FileLibComander.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC ist fehlgeschlagen." }
+
+      - name: Setup als Artefakt speichern
+        uses: actions/upload-artifact@v4
+        with:
+          name: FileLibComander-Setup
+          path: Installer/output/*.exe
+
+      - name: Release erstellen (nur bei Tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $exe = (Get-ChildItem Installer/output/*.exe | Select-Object -First 1).FullName
+          gh release create "${{ github.ref_name }}" "$exe" --title "File Lib Comander ${{ github.ref_name }}" --generate-notes

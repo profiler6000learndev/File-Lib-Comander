@@ -77,17 +77,14 @@ public partial class ExplorerWindowViewModel : ObservableObject
         Load();
     }
 
-    // Wird ausgelöst, wenn der Nutzer in dieses Explorer-Fenster klickt.
-    public event EventHandler? Activated;
-
     public ObservableCollection<ExplorerRow> Entries { get; } = new();
 
     public string PathText => CurrentPath ?? "Arbeitsplatz";
 
-    public bool HasError => ErrorMessage is not null;
+    // Zwischenablage für Einfügen-Icon (wird mit der Auswahl gefüllt).
+    public FileClipboard Clipboard => _clipboard;
 
-    [RelayCommand]
-    private void Activate() => Activated?.Invoke(this, EventArgs.Empty);
+    public bool HasError => ErrorMessage is not null;
 
     // Doppelklick: Laufwerk oder Ordner öffnen. Dateien öffnen folgt in einem eigenen Issue.
     [RelayCommand]
@@ -239,6 +236,10 @@ public partial class ExplorerWindowViewModel : ObservableObject
     }
 
     private List<ExplorerRow> SelectedRows() => Entries.Where(r => r.IsSelected).ToList();
+
+    // Pfade der markierten Dateien und Ordner (ohne Laufwerke) für Drag and Drop.
+    public IReadOnlyList<string> SelectedPaths() =>
+        SelectedRows().Where(r => r.Entry.Kind != FileSystemEntryKind.Drive).Select(r => r.Entry.FullPath).ToList();
 
     private void ShowNoTargetFolder() =>
         ErrorMessage = "Hier kann nichts angelegt oder eingefügt werden. Bitte zuerst einen Ordner öffnen.";

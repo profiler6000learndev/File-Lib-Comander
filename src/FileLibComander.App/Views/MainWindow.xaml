@@ -8,53 +8,15 @@
         WindowStartupLocation="CenterScreen"
         WindowState="Maximized">
     <Window.Resources>
-        <!-- Icon-Schaltflächen der Arbeitsleiste: Segoe MDL2 Assets, quadratisch, flach -->
-        <Style x:Key="ToolbarIcon" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
-            <Setter Property="FontSize" Value="16"/>
-            <Setter Property="Width" Value="40"/>
-            <Setter Property="Height" Value="36"/>
-            <Setter Property="Margin" Value="2,0"/>
-            <Setter Property="HorizontalContentAlignment" Value="Center"/>
-        </Style>
-
-        <!-- Inhalt eines Explorer-Fensters: Dateiliste mit Pfadleiste -->
+        <!-- Inhalt eines Explorer-Fensters: Dateiliste mit Icons und Pfadleiste -->
         <DataTemplate DataType="{x:Type vm:ExplorerWindowViewModel}">
             <views:ExplorerView/>
         </DataTemplate>
 
-        <!-- Flache Buttons nach Design-Entwurf: scharfe Kanten, Papier-Fläche, Stein beim Hover -->
-        <Style TargetType="Button">
-            <Setter Property="Background" Value="{StaticResource Base.Papier}"/>
-            <Setter Property="Foreground" Value="{StaticResource Ink.Tinte}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource Ink.Grau}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="HorizontalContentAlignment" Value="Left"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                              VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource Base.Stein}"/>
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Explorer.Schiefer}"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Foreground" Value="{StaticResource Ink.Grau}"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+        <!-- Inhalt eines Library-Fensters: Kategorien und Liste, Hintergrund in der gewählten Farbe -->
+        <DataTemplate DataType="{x:Type vm:LibraryWindowViewModel}">
+            <views:LibraryView/>
+        </DataTemplate>
     </Window.Resources>
     <DockPanel>
         <!-- Kopfleiste -->
@@ -65,14 +27,13 @@
                               Command="{Binding NewWindowCommand}"
                               CommandParameter="{x:Static vm:WindowKind.Explorer}"/>
                     <MenuItem Header="_Library-Fenster"
-                              Command="{Binding NewWindowCommand}"
-                              CommandParameter="{x:Static vm:WindowKind.Library}"/>
+                              Command="{Binding NewLibraryCommand}"/>
                 </MenuItem>
-                <MenuItem Header="_Laden" IsEnabled="False"/>
-                <MenuItem Header="_Alles speichern" IsEnabled="False"/>
+                <MenuItem Header="_Laden" Command="{Binding LoadLibraryCommand}"/>
+                <MenuItem Header="_Alles speichern" Command="{Binding SaveAllCommand}"/>
                 <MenuItem Header="_Neue Bibliothek" IsEnabled="False"/>
                 <Separator/>
-                <MenuItem Header="_Optionen" IsEnabled="False"/>
+                <MenuItem Header="_Optionen" Command="{Binding ShowOptionsCommand}"/>
                 <MenuItem Header="E_xportieren" IsEnabled="False"/>
                 <MenuItem Header="_Importieren" IsEnabled="False"/>
             </MenuItem>
@@ -93,8 +54,8 @@
 
         <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition Height="20*"/>  <!-- Arbeitsleiste -->
-                <RowDefinition Height="75*"/>  <!-- Menü und Fensterbereich -->
+                <RowDefinition Height="10*"/>  <!-- Arbeitsleiste: Titel -->
+                <RowDefinition Height="85*"/>  <!-- Menü und Fensterbereich -->
                 <RowDefinition Height="5*"/>   <!-- Fußzeile: Feed -->
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
@@ -102,58 +63,12 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- Arbeitsleiste (ca. 20 %), volle Breite oben: Titel, solange kein Explorer aktiv ist;
-                 sonst die Icons des aktiven Explorers -->
+            <!-- Arbeitsleiste (ca. 20 %), volle Breite oben: nur der Titel -->
             <Border Grid.Row="0" Grid.ColumnSpan="2" Background="{StaticResource Base.Papier}"
                     BorderBrush="{StaticResource Base.Stein}" BorderThickness="0,0,0,1">
-                <Grid>
-                    <TextBlock Text="File Lib Comander" FontSize="28" FontWeight="SemiBold"
-                               Foreground="{StaticResource Ink.Tinte}"
-                               HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <TextBlock.Style>
-                            <Style TargetType="TextBlock">
-                                <Setter Property="Visibility" Value="Visible"/>
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding HasActiveExplorer}" Value="True">
-                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
-
-                    <!-- Explorer-Icons: wirken auf den aktiven Explorer -->
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <StackPanel.Style>
-                            <Style TargetType="StackPanel">
-                                <Setter Property="Visibility" Value="Collapsed"/>
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding HasActiveExplorer}" Value="True">
-                                        <Setter Property="Visibility" Value="Visible"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </StackPanel.Style>
-
-                        <Button Style="{StaticResource ToolbarIcon}" Content="&#xE7C3;" ToolTip="Neue Datei"
-                                Command="{Binding ActiveExplorer.NewFileCommand}"/>
-                        <Button Style="{StaticResource ToolbarIcon}" Content="&#xE8B7;" ToolTip="Neuer Ordner"
-                                Command="{Binding ActiveExplorer.NewFolderCommand}"/>
-                        <Separator Margin="6,4" Width="1" Background="{StaticResource Ink.Grau}"/>
-                        <Button Style="{StaticResource ToolbarIcon}" Content="&#xE8B3;" ToolTip="Alles markieren"
-                                Command="{Binding ActiveExplorer.SelectAllCommand}"/>
-                        <Button Style="{StaticResource ToolbarIcon}" Content="&#xE8C8;" ToolTip="Kopieren"
-                                Command="{Binding ActiveExplorer.CopyCommand}"/>
-                        <Button Style="{StaticResource ToolbarIcon}" Content="&#xE8C6;" ToolTip="Ausschneiden (verschieben)"
-                                Command="{Binding ActiveExplorer.CutCommand}"/>
-                        <Button Style="{StaticResource ToolbarIcon}" Content="&#xE77F;" ToolTip="Einfügen"
-                                Command="{Binding ActiveExplorer.PasteCommand}"
-                                IsEnabled="{Binding Clipboard.HasItems}"/>
-                        <Separator Margin="6,4" Width="1" Background="{StaticResource Ink.Grau}"/>
-                        <Button Style="{StaticResource ToolbarIcon}" Content="&#xE74D;" ToolTip="Löschen"
-                                Command="{Binding ActiveExplorer.DeleteCommand}"/>
-                    </StackPanel>
-                </Grid>
+                <TextBlock Text="File Lib Comander" FontSize="28" FontWeight="SemiBold"
+                           Foreground="{StaticResource Ink.Tinte}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
 
             <!-- Linkes Menü-Panel: unter der Arbeitsleiste, immer sichtbar -->
@@ -161,29 +76,32 @@
                     BorderBrush="{StaticResource Ink.Grau}" BorderThickness="0,0,1,0">
                 <StackPanel Margin="8">
                     <!-- Neu -->
-                    <Button Content="Neues Explorer-Fenster" Padding="12,8" Margin="0,0,0,6"
+                    <Button Content="Neues Explorer-Fenster" ToolTip="Öffnet ein neues Explorer-Fenster" Padding="12,8" Margin="0,0,0,6"
                             HorizontalAlignment="Stretch"
                             Command="{Binding NewWindowCommand}"
                             CommandParameter="{x:Static vm:WindowKind.Explorer}"/>
-                    <Button Content="Neues Library-Fenster" Padding="12,8" Margin="0,0,0,16"
+                    <Button Content="Neues Library-Fenster" ToolTip="Legt eine neue Library an" Padding="12,8" Margin="0,0,0,16"
                             HorizontalAlignment="Stretch"
-                            Command="{Binding NewWindowCommand}"
-                            CommandParameter="{x:Static vm:WindowKind.Library}"/>
+                            Command="{Binding NewLibraryCommand}"/>
 
                     <!-- Laden (folgt) -->
-                    <Button Content="Explorer laden" Padding="12,8" Margin="0,0,0,6"
+                    <Button Content="Explorer laden" ToolTip="Folgt" Padding="12,8" Margin="0,0,0,6"
                             HorizontalAlignment="Stretch" IsEnabled="False"/>
-                    <Button Content="Library laden" Padding="12,8" Margin="0,0,0,32"
-                            HorizontalAlignment="Stretch" IsEnabled="False"/>
+                    <Button Content="Library laden" ToolTip="Gespeicherte Library öffnen" Padding="12,8" Margin="0,0,0,6"
+                            HorizontalAlignment="Stretch" Command="{Binding LoadLibraryCommand}"/>
+                    <Button Content="Library speichern" ToolTip="Offene Library in einen Ordner speichern" Padding="12,8" Margin="0,0,0,32"
+                            HorizontalAlignment="Stretch" Command="{Binding SaveLibraryCommand}"/>
                     <!-- Info (folgt) -->
-                    <Button Content="Optionen" Padding="12,8" Margin="0,0,0,6"
+                    <Button Content="Optionen" ToolTip="Einstellungen, z. B. Dauer der Tooltips" Padding="12,8" Margin="0,0,0,6"
+                            HorizontalAlignment="Stretch" Command="{Binding ShowOptionsCommand}"/>
+                    <Button Content="News" ToolTip="Folgt" Padding="12,8" Margin="0,0,0,6"
                             HorizontalAlignment="Stretch" IsEnabled="False"/>
-                    <Button Content="News" Padding="12,8" Margin="0,0,0,6"
+                    <Button Content="Updates" ToolTip="Folgt" Padding="12,8" Margin="0,0,0,6"
                             HorizontalAlignment="Stretch" IsEnabled="False"/>
-                    <Button Content="Updates" Padding="12,8" Margin="0,0,0,6"
+                    <Button Content="Wiki" ToolTip="Folgt" Padding="12,8" Margin="0,0,0,6"
                             HorizontalAlignment="Stretch" IsEnabled="False"/>
-                    <Button Content="Wiki" Padding="12,8"
-                            HorizontalAlignment="Stretch" IsEnabled="False"/>
+                    <Button Content="Manuals" ToolTip="Bedienungsanleitung anzeigen" Padding="12,8"
+                            HorizontalAlignment="Stretch" Command="{Binding ShowManualCommand}"/>
                 </StackPanel>
             </Border>
 
@@ -222,7 +140,7 @@
                                                 Background="{StaticResource Explorer.Schiefer}">
                                             <TextBlock Text="{Binding Title}" Foreground="White" FontWeight="SemiBold"/>
                                         </Border>
-                                        <!-- Explorer: ExplorerView; Library: Platzhaltertext -->
+                                        <!-- Explorer: ExplorerView; Library: LibraryView -->
                                         <ContentControl Content="{Binding Content}"
                                                         Foreground="{StaticResource Ink.Grau}" Margin="8"/>
                                     </DockPanel>
@@ -236,14 +154,14 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
 
-                <!-- ChangeLog: füllt den Fensterbereich, nur sichtbar nach Klick auf die Version -->
+                <!-- Info-Panel: füllt den Fensterbereich. Manuals, Was ist Neu und Schnellstart; ChangeLog über die Version -->
                 <Border HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                         Background="{StaticResource Base.Papier}">
                     <Border.Style>
                         <Style TargetType="Border">
                             <Setter Property="Visibility" Value="Collapsed"/>
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ShowChangelog}" Value="True">
+                                <DataTrigger Binding="{Binding ShowInfoPanel}" Value="True">
                                     <Setter Property="Visibility" Value="Visible"/>
                                 </DataTrigger>
                             </Style.Triggers>
@@ -251,13 +169,26 @@
                     </Border.Style>
                     <DockPanel>
                         <Grid DockPanel.Dock="Top" Margin="12,8">
-                            <TextBlock Text="ChangeLog" FontWeight="SemiBold" Foreground="{StaticResource Ink.Tinte}"/>
-                            <Button Content="Schließen" HorizontalAlignment="Right" Padding="10,2"
-                                    Command="{Binding CloseChangelogCommand}"/>
+                            <TextBlock Text="File Lib Comander" FontWeight="SemiBold" Foreground="{StaticResource Ink.Tinte}"/>
+                            <Button Content="Schließen" ToolTip="Info-Panel schließen" HorizontalAlignment="Right" Padding="10,2"
+                                    Command="{Binding CloseInfoCommand}"/>
                         </Grid>
                         <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="12,0,12,12">
-                            <TextBlock Text="{Binding ChangelogText}" TextWrapping="Wrap"
-                                       Foreground="{StaticResource Ink.Tinte}"/>
+                            <ItemsControl ItemsSource="{Binding InfoSections}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type vm:InfoSection}">
+                                        <StackPanel Margin="0,0,0,20">
+                                            <TextBlock Text="{Binding Heading}" FontSize="18" FontWeight="SemiBold"
+                                                       Foreground="{StaticResource Ink.Tinte}" Margin="0,0,0,6"/>
+                                            <TextBlock Text="{Binding Body}" TextWrapping="Wrap"
+                                                       Foreground="{StaticResource Ink.Tinte}"/>
+                                            <!-- Hinweis, fett -->
+                                            <TextBlock Text="{Binding Hint}" FontWeight="Bold" FontSize="15" TextWrapping="Wrap"
+                                                       Foreground="{StaticResource Ink.Tinte}" Margin="0,10,0,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
                         </ScrollViewer>
                     </DockPanel>
                 </Border>

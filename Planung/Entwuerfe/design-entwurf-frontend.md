@@ -141,6 +141,15 @@ Regeln:
 +------------------------------------------------------+
 ```
 
+Stand 2026-12-13 (Issue #23): Das Library-Fenster hat den Aufbau des Explorer-Fensters mit Arbeitsleiste, Pfadleiste und Liste. Sein Hintergrund ist die gewählte Library-Farbe, der Name steht oben darin.
+
+### Neue Library (Dialog)
+
+- "Neue Library" öffnet links ein Explorer-Fenster, rechts ein leeres Library-Fenster und den Dialog "Name der Library festlegen".
+- Der Dialog hat ein Eingabefeld für den Namen und ein 12 x 12 Farbraster. Das Raster ist die Palette, daneben steht eine Vorschau mit dem Namen.
+- OK ist erst aktiv, wenn Name und Farbe gewählt sind. Abbrechen entfernt die Library, der Explorer bleibt.
+- Nach OK stehen beide Fenster nebeneinander: Explorer links, Library rechts.
+
 Die Unterschiede sind absichtlich mehrfach kodiert: Titelleiste in anderer Farbe, Wortlaut "Explorer" bzw. "Library", Pfadzeile nur im Explorer, andere Spalten.
 
 ---

@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>FileLibComander.App</RootNamespace>
     <AssemblyName>FileLibComander</AssemblyName>
-    <Version>0.2.5</Version>
+    <Version>0.2.20</Version>
   </PropertyGroup>
 
   <ItemGroup>
@@ -19,6 +19,8 @@
   <ItemGroup>
     <!-- ChangeLog wird in die App eingebettet und im Versionspanel angezeigt -->
     <EmbeddedResource Include="..\..\ChangeLog.md" LogicalName="ChangeLog.md" />
+    <EmbeddedResource Include="..\..\Manuals.md" LogicalName="Manuals.md" />
+    <EmbeddedResource Include="..\..\Schnellstart.md" LogicalName="Schnellstart.md" />
   </ItemGroup>
 
   <ItemGroup>

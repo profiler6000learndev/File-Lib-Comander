@@ -3,7 +3,7 @@
 ; Version aus der App (src\FileLibComander.App\FileLibComander.App.csproj) hier von Hand mitpflegen.
 
 #define AppName "File Lib Comander"
-#define AppVersion "0.2.20"
+#define AppVersion "0.2.21"
 #define AppPublisher "Enrico Meister"
 #define AppExe "FileLibComander.exe"
 
@@ -32,7 +32,8 @@ SetupLogging=yes
 Name: "german"; MessagesFile: "compiler:Languages\German.isl"
 
 [Tasks]
-Name: "desktopicon"; Description: "Verknüpfung auf dem Desktop erstellen"; GroupDescription: "Zusätzliche Symbole:"; Flags: unchecked
+Name: "startmenuicon"; Description: "Eintrag im Startmenü erstellen"; GroupDescription: "Verknüpfungen:"; Flags: checkedonce
+Name: "desktopicon"; Description: "Verknüpfung auf dem Desktop erstellen"; GroupDescription: "Verknüpfungen:"; Flags: unchecked
 
 [Dirs]
 ; Die App speichert settings.json und Standard-Libraries im Ordner save neben dem Programm.
@@ -44,8 +45,8 @@ Source: "..\publish\win-x64\*"; DestDir: "{app}"; Flags: ignoreversion recursesu
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExe}"
-Name: "{group}\{#AppName} deinstallieren"; Filename: "{uninstallexe}"
+Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: startmenuicon
+Name: "{group}\{#AppName} deinstallieren"; Filename: "{uninstallexe}"; Tasks: startmenuicon
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Run]
@@ -56,15 +57,17 @@ Filename: "{app}\{#AppExe}"; Description: "{#AppName} jetzt starten"; Flags: now
 function DotNetDesktopInstalled: Boolean;
 var
   Names: TArrayOfString;
+  FindRec: TFindRec;
   I: Integer;
 begin
-  Result := False;
-  if RegGetSubkeyNames(HKLM64, 'SOFTWARE\dotnet\Setup\InstalledVersions\x64\sharedfx\Microsoft.WindowsDesktop.App', Names) then
-  begin
+  // Zuerst der Ordner der Laufzeit (zuverlässig), danach der Registry-Schlüssel als Zweitprüfung.
+  Result := FindFirst(ExpandConstant('{commonpf64}\dotnet\shared\Microsoft.WindowsDesktop.App\10.*'), FindRec);
+  if Result then
+    FindClose(FindRec)
+  else if RegGetSubkeyNames(HKLM64, 'SOFTWARE\dotnet\Setup\InstalledVersions\x64\sharedfx\Microsoft.WindowsDesktop.App', Names) then
     for I := 0 to GetArrayLength(Names) - 1 do
       if Copy(Names[I], 1, 3) = '10.' then
         Result := True;
-  end;
 end;
 
 function InitializeSetup(): Boolean;

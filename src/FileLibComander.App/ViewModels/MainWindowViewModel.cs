@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -215,6 +216,35 @@ public partial class MainWindowViewModel : ObservableObject
         }
 
         SaveLibraries(new[] { library }, "Library speichern");
+    }
+
+    // Datei > Deinstallieren: startet den Deinstallierer des Setups und beendet die App.
+    // Nur verfügbar, wenn die App mit dem Setup installiert wurde (unins000.exe liegt neben dem Programm).
+    [RelayCommand]
+    private void Uninstall()
+    {
+        var uninstaller = Path.Combine(AppContext.BaseDirectory, "unins000.exe");
+        if (!File.Exists(uninstaller))
+        {
+            _dialogs.ShowMessage("Die Deinstallation ist nur in der mit dem Setup installierten Version verfügbar.", "Deinstallieren");
+            return;
+        }
+        if (!_dialogs.Confirm("File Lib Comander wird deinstalliert. Die App wird dazu beendet. Fortfahren?", "Deinstallieren"))
+        {
+            return;
+        }
+
+        try
+        {
+            Process.Start(new ProcessStartInfo(uninstaller) { UseShellExecute = true });
+        }
+        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
+        {
+            // Zum Beispiel, wenn die Administrator-Abfrage abgebrochen wurde.
+            _dialogs.ShowMessage("Deinstallation konnte nicht gestartet werden: " + ex.Message, "Deinstallieren");
+            return;
+        }
+        System.Windows.Application.Current.Shutdown();
     }
 
     // Datei > Alles speichern: alle offenen Libraries als JSON-Datei (Name der Library) in einen gewählten Ordner.
